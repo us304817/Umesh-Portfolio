@@ -6,12 +6,14 @@ import './styles.css';
 function Portfolio() {
   useEffect(() => {
     let cancelled = false;
-    const files = [
-      '/js/legacy-0.js',
-      '/js/legacy-1.mjs',
-      '/js/legacy-2.js',
-      '/js/legacy-3.js'
-    ];
+const base = import.meta.env.BASE_URL;
+
+const files = [
+  `${base}js/legacy-0.js`,
+  `${base}js/legacy-1.mjs`,
+  `${base}js/legacy-2.js`,
+  `${base}js/legacy-3.js`
+];
     const loadNext = (index) => {
       if (cancelled || index >= files.length) return;
       const script = document.createElement('script');
